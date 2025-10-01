@@ -125,9 +125,9 @@ mod tests {
             .expect("Failed to deserialize Order from test data");
 
         // Verify the data
-        assert_eq!(order.order_id, "12345");
-        assert_eq!(order.amount, 10.99);
-        assert_eq!(order.item, "Example Item");
+        assert_eq!(order.order_id, "NOKIA-5G-2024-001");
+        assert_eq!(order.amount, 125000.00);
+        assert_eq!(order.item, "AirScale 5G Base Station Unit");
 
         // Test receipt content generation
         let receipt_content = format!(
@@ -135,11 +135,11 @@ mod tests {
             order.order_id, order.amount, order.item
         );
 
-        assert_eq!(receipt_content, "OrderID: 12345\nAmount: $10.99\nItem: Example Item");
+        assert_eq!(receipt_content, "OrderID: NOKIA-5G-2024-001\nAmount: $125000.00\nItem: AirScale 5G Base Station Unit");
         
         // Test key generation
         let key = format!("receipts/{}.txt", order.order_id);
-        assert_eq!(key, "receipts/12345.txt");
+        assert_eq!(key, "receipts/NOKIA-5G-2024-001.txt");
     }
 
     #[test]
@@ -152,11 +152,11 @@ mod tests {
             .expect("Failed to parse test_data.json into Order struct");
 
         // Verify all fields match the test data
-        assert_eq!(order.order_id, "12345");
-        assert_eq!(order.amount, 10.99);
-        assert_eq!(order.item, "Example Item");
+        assert_eq!(order.order_id, "NOKIA-5G-2024-001");
+        assert_eq!(order.amount, 125000.00);
+        assert_eq!(order.item, "AirScale 5G Base Station Unit");
 
-        println!("✅ Successfully parsed test_data.json:");
+        println!("✅ Successfully parsed Nokia 5G equipment order:");
         println!("   Order ID: {}", order.order_id);
         println!("   Amount: ${}", order.amount);
         println!("   Item: {}", order.item);
